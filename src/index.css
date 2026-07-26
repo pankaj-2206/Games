@@ -177,9 +177,11 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
   transition: background-color 0.3s ease, color 0.3s ease;
   line-height: 1.5;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 button, input, select {

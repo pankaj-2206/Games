@@ -190,6 +190,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
           display: flex;
           flex-direction: column;
           gap: 1rem;
+          padding: 0;
         }
 
         .utility-bar {
@@ -213,6 +214,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
           font-weight: 600;
           cursor: pointer;
           transition: all 0.15s ease;
+          min-width: 0;
         }
 
         .util-btn:hover:not(:disabled) {
@@ -234,7 +236,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
         .number-pad {
           display: grid;
           grid-template-columns: repeat(9, 1fr);
-          gap: 0.4rem;
+          gap: 0.3rem;
         }
 
         .numpad-btn {
@@ -242,7 +244,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
           border: 1.5px solid var(--cell-border);
           border-radius: var(--radius-sm);
           color: var(--text-accent);
-          font-size: 1.5rem;
+          font-size: 1.3rem;
           font-weight: 700;
           aspect-ratio: 1 / 1;
           display: flex;
@@ -251,6 +253,8 @@ export const GameControls: React.FC<GameControlsProps> = ({
           cursor: pointer;
           box-shadow: var(--shadow-sm);
           transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+          min-width: 0;
+          padding: 0;
         }
 
         .numpad-btn:hover {
@@ -265,10 +269,30 @@ export const GameControls: React.FC<GameControlsProps> = ({
           transform: translateY(0);
         }
 
+        @media (hover: none) {
+          .numpad-btn:hover {
+            transform: none;
+            background-color: var(--bg-secondary);
+            color: var(--text-accent);
+            border-color: var(--cell-border);
+          }
+          .numpad-btn:active {
+            background-color: var(--color-accent);
+            color: #ffffff;
+            border-color: var(--color-accent);
+          }
+        }
+
         .assistance-bar {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 0.5rem;
+        }
+
+        @media (min-width: 420px) {
+          .assistance-bar {
+            grid-template-columns: repeat(4, 1fr);
+          }
         }
 
         .assist-btn {
@@ -279,11 +303,13 @@ export const GameControls: React.FC<GameControlsProps> = ({
           padding: 0.75rem 0.5rem;
           border-radius: var(--radius-sm);
           font-weight: 600;
-          font-size: 0.85rem;
+          font-size: 0.8rem;
           cursor: pointer;
           border: 1px solid transparent;
           transition: all 0.2s ease;
           box-shadow: var(--shadow-sm);
+          min-width: 0;
+          white-space: nowrap;
         }
 
         .btn-hint {
@@ -333,11 +359,23 @@ export const GameControls: React.FC<GameControlsProps> = ({
         @media (max-width: 480px) {
           .assist-btn {
             font-size: 0.7rem;
-            padding: 0.6rem 0.2rem;
+            padding: 0.6rem 0.3rem;
             gap: 0.2rem;
           }
           .numpad-btn {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+          }
+          .util-btn {
+            padding: 0.5rem 0.15rem;
+            font-size: 0.65rem;
+            gap: 0.15rem;
+          }
+          .utility-bar {
+            gap: 0.35rem;
+          }
+          .number-pad {
+            gap: 0.25rem;
           }
         }
       `}</style>
