@@ -780,8 +780,10 @@ export default function App() {
           display: flex;
           flex-direction: column;
           min-height: 100vh;
+          min-height: 100dvh;
           background-color: var(--bg-primary);
           padding-bottom: 2rem;
+          overflow-x: hidden;
         }
 
         .game-play-area {
@@ -791,6 +793,7 @@ export default function App() {
           width: 100%;
           max-width: 960px;
           margin: 0 auto;
+          padding: 0 1rem;
         }
 
         .board-side, .controls-side {
@@ -805,6 +808,7 @@ export default function App() {
             grid-template-columns: 1.15fr 0.85fr;
             gap: 2rem;
             align-items: start;
+            padding: 0 1.5rem;
           }
         }
 
@@ -853,6 +857,8 @@ export default function App() {
           border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
           border-top: none !important;
           padding: 1rem 1.5rem;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
 
         .logo-group {
@@ -877,7 +883,8 @@ export default function App() {
         .header-stats {
           display: flex;
           align-items: center;
-          gap: 1rem;
+          gap: 0.75rem;
+          flex-wrap: wrap;
         }
 
         .stat-pill {
@@ -970,6 +977,7 @@ export default function App() {
           display: flex;
           flex-direction: column;
           gap: 1rem;
+          width: 100%;
         }
 
         /* Play Options bar */
@@ -981,12 +989,15 @@ export default function App() {
           justify-content: space-between;
           align-items: center;
           padding: 0.75rem 1rem !important;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
 
         .difficulty-controls {
           display: flex;
           align-items: center;
           gap: 0.5rem;
+          flex-wrap: wrap;
         }
 
         .diff-selector {
@@ -1104,11 +1115,14 @@ export default function App() {
             padding: 0.75rem 1rem;
           }
           .logo-group h1 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
           }
           .stat-pill {
             font-size: 0.7rem;
             padding: 0.25rem 0.5rem;
+          }
+          .stat-pill span {
+            display: none;
           }
           .game-status-header {
             flex-direction: column;
@@ -1116,10 +1130,34 @@ export default function App() {
             align-items: stretch;
           }
           .difficulty-controls {
-            justify-content: space-between;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
           }
           .timer-panel {
             justify-content: center;
+          }
+          .game-play-area {
+            padding: 0 0.5rem;
+          }
+          .challenge-btn span {
+            display: none;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .logo-group h1 {
+            font-size: 1rem;
+          }
+          .theme-circles {
+            gap: 0.25rem;
+          }
+          .theme-dot {
+            width: 12px;
+            height: 12px;
+          }
+          .nav-item span {
+            font-size: 0.6rem;
           }
         }
       `}</style>

@@ -162,6 +162,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
           width: 100%;
           max-width: 480px;
           margin: 0 auto;
+          padding: 0;
         }
 
         .sudoku-board {
@@ -173,6 +174,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
           background-color: var(--board-border);
           box-shadow: var(--shadow-lg);
           aspect-ratio: 1 / 1;
+          touch-action: manipulation;
         }
 
         .board-row {
@@ -187,7 +189,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
           justify-content: center;
           background-color: var(--cell-bg-empty);
           border: 0.5px solid var(--cell-border);
-          font-size: 1.6rem;
+          font-size: clamp(1rem, 4vw, 1.6rem);
           font-weight: 600;
           cursor: pointer;
           user-select: none;
@@ -321,10 +323,22 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
         /* Responsive overrides for text sizes */
         @media (max-width: 480px) {
           .sudoku-cell {
-            font-size: 1.25rem;
+            font-size: clamp(0.9rem, 3.5vw, 1.25rem);
           }
           .note-digit {
-            font-size: 0.55rem;
+            font-size: 0.5rem;
+          }
+          .sudoku-board {
+            border-width: 2.5px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .note-digit {
+            font-size: 0.4rem;
+          }
+          .notes-grid {
+            padding: 1px;
           }
         }
       `}</style>
